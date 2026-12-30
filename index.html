@@ -161,15 +161,18 @@ body{color-scheme:light;background:#e2e2e3;color:#0e0f0c;font:400 16px/1.45 Outf
 .live .pop{animation:pop .28s cubic-bezier(.34,1.56,.64,1)}@keyframes pop{from{transform:scale(1.2)}}
 /* shorter screens: same sizes, tighter gaps */
 @container (max-height:670px){
- .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}.prog{margin-top:6px}.main{padding-top:16px;gap:10px}.foot{padding-bottom:max(16px,calc(6px + env(safe-area-inset-bottom,0px)))}.slot{padding:10px 16px}.ph .nums button{height:42px}.pc .hd{flex-direction:row;align-items:center;gap:8px}.path{gap:14px;padding-block:14px}.path li:not(:last-child)::before{height:10px}
+ .top{padding-top:calc(14px + env(safe-area-inset-top,0px))}.prog{margin-top:6px}.main{padding-top:16px;gap:10px}.foot{padding-bottom:max(16px,calc(6px + env(safe-area-inset-bottom,0px)))}.slot{padding:10px 16px}.ph .nums button{height:42px}.pc .hd{flex-direction:row;align-items:center;gap:8px}.path{gap:14px;padding-block:14px}.path li:not(:last-child)::before{height:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* the app fills a phone completely; on a bigger screen it is a centred column at full height (fit() sets size and zoom) */
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #ph{flex:none}#ph .foot{border-radius:0}#ph.card{isolation:isolate;box-shadow:0 0 70px #0000001f}
-/* iPhone colours the clock area from a solid strip fixed to the top edge, so the strip always has the colour of the screen under it */
-#edge{display:none}.narrow #edge{display:block;position:fixed;top:0;left:0;right:0;height:8px;background-color:var(--edge);z-index:15;pointer-events:none}
+/* iPhone colours the clock area from a solid strip fixed to the top edge. It must be over 10px tall, and iOS only looks again when a strip is added, so edge() puts in a new one for each colour. Nothing else may be fixed to the top. */
+.edge{position:fixed;top:0;left:0;right:0;height:16px;z-index:15;pointer-events:none}
+.narrow .stage{position:absolute}body.narrow{overflow:hidden}
+/* installed on an iPhone: the top of every screen is the same grey as the clock area, and the lime starts below it */
+.iosapp .ph.lime{background:linear-gradient(180deg,#f1f1f2 0,#f1f1f2 16px,#bdf09a 120px,#d9f6c6 42%,#f1fbea 72%,#fafdf8 100%)}
 body.narrow,.narrow .stage{background:var(--edge)}
 /* prototype guide, outside the app */
 #guide{position:fixed;right:24px;bottom:24px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#0e0f0c;box-shadow:0 8px 28px #0e0f0c26;font:500 20px Outfit,sans-serif;cursor:pointer;z-index:20}
@@ -191,13 +194,13 @@ body.narrow,.narrow .stage{background:var(--edge)}
 <radialGradient id="sh"><stop offset=".55" stop-color="#3a2a1c" stop-opacity=".09"/><stop offset="1" stop-color="#3a2a1c" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
-<div id="edge"></div><div class="stage"><div class="ph live" id="ph"></div></div>
+<div class="stage"><div class="ph live" id="ph"></div></div>
 <button id="guide" aria-label="Prototype guide" aria-expanded="false">?</button>
 <aside class="side" id="side" aria-label="Prototype guide">
  <h2>Prototype guide</h2><p id="say"></p><div id="sim"></div>
  <h3><label for="jump">Jump to a screen</label></h3><select id="jump"></select>
  <div class="rw"><button class="c" id="again">Start over</button><button class="c" id="snd">Sound: on</button><button class="c" id="shut">Close</button></div>
- <p style="font-size:14px">Sample data. This guide is not part of the app.</p>
+ <p style="font-size:14px">Sample data. This guide is not part of the app. Version 4.</p>
 </aside>
 <script>
 {
@@ -451,11 +454,16 @@ function move(p) { // new screens slide in, sheets rise from the bottom
   shown = key; openSheet = s.sheet; back = false;
   try { localStorage.setItem('inbound-proto-v4', JSON.stringify(s)); } catch { }
 }
+const iosApp = navigator.standalone === true; document.body.classList.toggle('iosapp', iosApp);
+let strip = null, stripCol = '';
 function edge(p, c) { // the clock area takes the colour at the top of the screen, darker while a sheet is open
-  let rgb = c.includes('cam') ? [10, 10, 10] : c.includes('lime') ? [189, 240, 154] : [241, 241, 242];
+  let rgb = c.includes('cam') ? [10, 10, 10] : c.includes('lime') && !iosApp ? [189, 240, 154] : [241, 241, 242];
   if (p.querySelector('.sheet')) rgb = rgb.map((x, i) => Math.round(x * .549 + [14, 15, 12][i] * .451)); // same shade as .dim
   const col = '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join('');
   document.documentElement.style.setProperty('--edge', col); document.querySelector('meta[name=theme-color]').content = col;
+  if (!narrow) { strip?.remove(); strip = null; stripCol = ''; return; }
+  if (col == stripCol) return;
+  const n = document.createElement('div'); n.className = 'edge'; n.style.backgroundColor = col; document.body.append(n); strip?.remove(); strip = n; stripCol = col;
 }
 function paint(focus) {
   const v = draw(s), p = $('ph'), old = p.querySelector('.sheet')?.scrollTop;
@@ -513,7 +521,7 @@ const hot = window.claude?.hot; hot?.snapshot?.(() => s);
 const start = d => {
   try { d ||= JSON.parse(localStorage.getItem('inbound-proto-v4')); } catch { }
   if (d && V[d.at]) s = { ...fresh(), ...d, toast: '', sheet: '' }; fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300)); addEventListener('pageshow', fit); window.visualViewport?.addEventListener('resize', () => { if (visualViewport.scale == 1) fit(); }); setTimeout(fit, 400);
-  if (s.at == 'sending') s.at = 'photo'; if (location.hash) jump(location.hash.slice(1)); paint(); };
+  if (s.at == 'sending') s.at = 'photo'; if (iosApp && s.at == 'camera') s.at = 'cmr'; if (location.hash) jump(location.hash.slice(1)); paint(); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 addEventListener('hashchange', () => jump(location.hash.slice(1)));
 }
