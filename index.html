@@ -27,7 +27,8 @@ body{color-scheme:light;background:#e2e2e3;color:#0e0f0c;font:400 16px/1.45 Outf
 /* step header: back arrow and step name */
 .top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 0 24px}
 .top .bk{width:52px;height:36px;flex:none;display:flex;align-items:center;position:relative}.top button.bk::after{content:"";position:absolute;inset:-6px -8px}.top .bk svg{width:21px;transform:scaleX(-1);stroke-width:1.6}
-.top .ti{flex:1;text-align:center}.top .ti small{display:block;font-weight:400;font-size:16px;letter-spacing:-.1px;white-space:nowrap}
+.top .ti{flex:1;text-align:center}.top .ti small{display:block;font-weight:400;font-size:16px;line-height:1.25;letter-spacing:-.1px;white-space:nowrap}
+.top:has(.who){padding-bottom:5px}.who{display:inline-flex;align-items:center;gap:5px;max-width:100%;height:21px;margin-top:3px;padding:0 10px;border-radius:11px;background:var(--cool);color:var(--ink);font-size:12px;line-height:1;white-space:nowrap}.ph .who b{overflow:hidden;text-overflow:ellipsis;line-height:1.4}
 /* journey line */
 .prog{flex:none;display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 0;padding:0 4px;font-size:12px;color:var(--body);text-align:center}
 .prog span{position:relative;padding-top:24px;line-height:1.2}
@@ -51,6 +52,15 @@ body{color-scheme:light;background:#e2e2e3;color:#0e0f0c;font:400 16px/1.45 Outf
 .ph .btn{min-height:48px;border-radius:24px;background:var(--go);font-weight:500;font-size:15px;line-height:1.2;text-align:center;padding:6px 18px;width:100%;transition:transform .15s,background .15s}
 .ph .btn:active{transform:scale(.97);background:#c5edab}
 .ph .btn.lite{background:#fff;font-weight:400;min-height:46px}
+.ph .btn:disabled{background:var(--off);color:var(--body);cursor:default;transform:none}
+/* dropdown to choose the client */
+.dd{display:grid;gap:8px;margin-top:4px}.dd .lbl{font-weight:500;margin-inline:8px}
+.ph .fld{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:10px 18px 10px 12px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fld>svg{width:20px;flex:none;transform:rotate(90deg)}.fld[aria-expanded=true]>svg{transform:rotate(-90deg)}.ph0{padding-left:6px;font-size:15px;color:var(--body)}
+.opts{list-style:none;margin:0;padding:4px 12px;background:#fff;border-radius:20px}.opts li+li{border-top:1px solid #f0f0f1}
+.ph .opts button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:0 6px 0 0}.ph .opts button:active{opacity:.6}.opts button>svg{width:18px;color:var(--pos)}
+.cli{display:flex;align-items:center;gap:12px}.cli i{font-style:normal;font-weight:500;font-size:13px;width:40px;height:40px;border-radius:12px;background:var(--cool);display:grid;place-items:center;flex:none}
+.cli b{display:block;font-size:15px;line-height:1.3}.cli small{font-size:12px;color:var(--body)}
 /* slide to confirm */
 .slide{position:relative;height:62px;border-radius:31px;background:#2a2624;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .slide .lb{position:absolute;inset:0 24px 0 auto;display:flex;align-items:center;gap:8px;color:#f1e3d2;font-size:15px;opacity:var(--o,1)}.slide .lb svg{width:21px;stroke-width:1.5}
@@ -119,7 +129,7 @@ body{color-scheme:light;background:#e2e2e3;color:#0e0f0c;font:400 16px/1.45 Outf
 /* slot code */
 .slot{background:#fff;border-radius:20px;text-align:center;padding:16px;font-size:13px;color:var(--body)}
 .slot b{display:block;font-weight:500;font-size:46px;line-height:1.25;letter-spacing:-1.2px;color:var(--ink)}
-.slot b.nm{font-size:32px;line-height:1.4;letter-spacing:-.7px}
+
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vs div{border-radius:20px;padding:13px 8px;text-align:center;font-size:13px;line-height:1.4;background:#fff}
 .vs b{display:block;font-weight:500;font-size:26px;line-height:1.25;letter-spacing:-.6px}.vs b.sm{font-size:20px;letter-spacing:-.3px}
 .vs .no{box-shadow:inset 0 0 0 1.5px var(--red);color:#a72027}.vs .yes{box-shadow:inset 0 0 0 1.5px var(--pos);color:var(--posd)}
@@ -161,7 +171,7 @@ body{color-scheme:light;background:#e2e2e3;color:#0e0f0c;font:400 16px/1.45 Outf
 .live .pop{animation:pop .28s cubic-bezier(.34,1.56,.64,1)}@keyframes pop{from{transform:scale(1.2)}}
 /* shorter screens: same sizes, tighter gaps */
 @container (max-height:670px){
- .top{padding-top:calc(14px + env(safe-area-inset-top,0px))}.prog{margin-top:6px}.main{padding-top:16px;gap:10px}.foot{padding-bottom:max(16px,calc(6px + env(safe-area-inset-bottom,0px)))}.slot{padding:10px 16px}.ph .nums button{height:42px}.pc .hd{flex-direction:row;align-items:center;gap:8px}.path{gap:14px;padding-block:14px}.path li:not(:last-child)::before{height:10px}
+ .ph .opts button{min-height:50px}.ph .fld{min-height:54px;padding-block:6px}.dd{margin-top:0;gap:6px}.top{padding-top:calc(14px + env(safe-area-inset-top,0px))}.prog{margin-top:6px}.main{padding-top:16px;gap:10px}.foot{padding-bottom:max(16px,calc(6px + env(safe-area-inset-bottom,0px)))}.slot{padding:10px 16px}.ph .nums button{height:42px}.pc .hd{flex-direction:row;align-items:center;gap:8px}.path{gap:14px;padding-block:14px}.path li:not(:last-child)::before{height:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -200,7 +210,7 @@ body.narrow,.narrow .stage{background:var(--edge)}
  <h2>Prototype guide</h2><p id="say"></p><div id="sim"></div>
  <h3><label for="jump">Jump to a screen</label></h3><select id="jump"></select>
  <div class="rw"><button class="c" id="again">Start over</button><button class="c" id="snd">Sound: on</button><button class="c" id="shut">Close</button></div>
- <p style="font-size:14px">Sample data. This guide is not part of the app. Version 4.</p>
+ <p style="font-size:14px">Sample data. This guide is not part of the app. Version 9.</p>
 </aside>
 <script>
 {
@@ -242,13 +252,13 @@ const rack = c => `<g><path d="M-62-70V62M62-70V62" stroke="#8b8f98" stroke-widt
 const A = {
   truck: svg('0 0 320 190', `<ellipse cx="160" cy="160" rx="158" ry="16" fill="url(#sh)"/><rect x="22" y="34" width="158" height="104" rx="6" fill="url(#wh)" ${LN}/><rect x="132" y="44" width="48" height="94" fill="url(#dk)"/><path d="M22 34V22h158v12" fill="#f3ba74"/><path d="M180 138l66 20h-66z" fill="#c9cfd3" ${LN}/><circle cx="58" cy="142" r="17" fill="#000"/><circle cx="58" cy="142" r="6" fill="#fff"/><circle cx="100" cy="142" r="17" fill="#000"/><circle cx="100" cy="142" r="6" fill="#fff"/><text x="76" y="92" font-family="Outfit,sans-serif" font-weight="900" font-size="20" text-anchor="middle">DELIVERY</text><g transform="translate(156 96)">${box(0, 0, 0, 26, 26, 26)}</g><g class="bob"><g transform="translate(212 98)">${box(0, 0, 0, 28, 28, 28)}</g></g><g transform="translate(276 118)">${shade(0, 0, 36)}${box(0, 0, 0, 36, 36, 36)}</g>`),
   loose: svg('-150 -75 300 190', `<g transform="translate(-78 30)">${shade(0, 0, 40)}${box(0, 0, 0, 40, 40, 34)}</g><g transform="translate(-104 -26)">${shade(0, 0, 34)}${box(0, 0, 0, 34, 34, 30)}</g><path d="M-34 22q22-26 44-8m-3-12l4 13-13 2" fill="none" stroke="#0e0f0c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(58 0) scale(.8)">${pallet()}${box(2, 2, 14, 48, 48, 39)}<g class="bob"><g transform="translate(0 -14)">${box(53, 2, 14, 48, 48, 39)}</g></g></g>`),
+  ready: svg('-150 -105 300 225', stack(8)),
   big: svg('-150 -142 300 262', `${pallet()}<g class="bob"><g transform="translate(0 -30)">${box(2, 2, 14, 100, 100, 82)}</g></g>`),
   mini: { loose: `<svg class="pic" viewBox="-60 -42 120 100">${`<g transform="translate(-24 8)">${shade(0, 0, 32)}${box(0, 0, 0, 32, 32, 28)}</g><g transform="translate(26 14)">${shade(0, 0, 28)}${box(0, 0, 0, 28, 28, 24)}</g><g transform="translate(2 -20)">${box(0, 0, 0, 22, 22, 18)}</g>`}</svg>`, ready: `<svg class="pic" viewBox="-110 -100 220 215">${stack(8)}</svg>`, big: `<svg class="pic" viewBox="-110 -96 220 206">${shade(0, 0, 100)}${box(0, 0, 0, 100, 100, 82)}</svg>`, none: `<svg class="pic" viewBox="-60 -50 120 100"><ellipse cy="30" rx="44" ry="8" fill="url(#sh)"/><circle cy="-6" r="25" fill="#2ead4b" ${LN}/><path d="M-11-6l8 9L12-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
   sticker: blue('-150 -98 300 184', `<g transform="translate(-52 -18)">${shade(0, 0, 92)}${box(0, 0, 0, 92, 92, 74, 1)}</g><g transform="translate(48 -56)" class="bob"><g transform="rotate(5)">${label(88, 58, 'BX-1041')}</g></g>`),
   write: c => blue('-150 -62 300 130', `<g transform="translate(-86 -44)">${label(150, 92, '', c)}</g><g class="bob"><g transform="translate(76 36)">${marker}</g></g>`),
   slot: c => blue('-150 -84 300 150', rack(c)),
   scan: (t, c) => `<svg viewBox="-150 -62 300 124" aria-hidden="true"><polygon class="beam" points="-84,-4 46,-34 46,30" fill="url(#bm)"/><g transform="translate(-104 0)">${device}</g><g transform="translate(74 0)">${t == 'box' ? `<g transform="translate(-4 -16)">${box(0, 0, 0, 58, 58, 46, 1)}</g>` : rack(c)}</g></svg>`,
-  name: svg('-150 -92 300 172', `<g transform="translate(0 -14)">${shade(0, 0, 88)}${box(0, 0, 0, 88, 88, 70, 'Northline')}</g>`),
   cmr: blue('-150 -72 300 145', `<g transform="translate(-46 -61) rotate(-3 46 60)">${paper}</g>`),
   count: blue('-150 -56 300 170', `<g transform="scale(.82)">${stack(3, 1)}</g>`),
   view: b => `<svg class="view" viewBox="0 0 320 400" aria-hidden="true"><rect width="320" height="400" fill="#3a3d38"/><g transform="translate(48 52) scale(2.42)"${b ? ' style="filter:blur(3px)"' : ''}>${paper}</g><path d="M26 70V30h40M254 30h40v40M294 330v40h-40M66 370H26v-40" fill="none" stroke="#9fe870" stroke-width="7" stroke-linecap="round"/></svg>`,
@@ -257,7 +267,7 @@ const A = {
 const S3 = { phone: `<svg viewBox="-50 -50 100 100">${device}</svg>`, lab: `<svg viewBox="-8 -14 104 86"><g transform="rotate(4 40 30)">${label(86, 56, 'BX-1041')}</g></svg>`, pen: `<svg viewBox="-20 -66 80 80">${marker}</svg>` };
 
 /* ===== State ===== */
-const fresh = () => ({ at: 'task', how: '', pallets: [], cur: 0, last: '', msg: '', counted: 0, many: 0, sheet: '', paused: '', done: false, nextId: 1041, toast: '', blur: false });
+const fresh = () => ({ at: 'task', client: '', open: 0, how: '', pallets: [], cur: 0, last: '', msg: '', counted: 0, many: 0, sheet: '', paused: '', done: false, nextId: 1041, toast: '', blur: false });
 const slotName = i => 'W-' + String(i + 7).padStart(2, '0');
 const pl = (n, w = 'box') => `${n} ${w}${n == 1 ? '' : w == 'box' ? 'es' : 's'}`;
 const LAST = p => p.boxes.length ? p.boxes[p.boxes.length - 1] : '';
@@ -277,10 +287,12 @@ const tip = t => `<div class="tip">${I.info}<span>${t}</span></div>`;
 const h = t => `<h1 tabindex="-1">${t}</h1>`;
 const help = '<button class="hp" data-a="sheet:help">Help</button>';
 const LIME = ['task', 'done']; // screens with the lime gradient
-const WARM = ['task', 'client', 'kit', 'move'], TRAY = ['task', 'check', 'list', 'final']; // cream screens, and screens with a white panel
+const WARM = ['task', 'kit', 'move'], TRAY = ['task', 'check', 'list', 'final']; // cream screens, and screens with a white panel
 const tray = x => `<div class="tray">${x}</div>`;
+// the chosen client stays under the step name on every later screen
+const who = s => s.client && !['client', 'clientno', 'empty'].includes(s.at) && (s.at != 'task' || s.paused) ? `<span class="who">Client<b>${s.client}</b></span>` : '';
 function shell(s, o) { // o: phase, w(progress in phase), sub, back, main, foot, cls
-  const bar = `<div class="top">${o.back ? `<button class="bk" data-a="${o.back}" aria-label="Go back">${I.arrow}</button>` : '<span class="bk"></span>'}<div class="ti"><small>${o.sub || ''}</small></div>${help}</div>`;
+  const bar = `<div class="top">${o.back ? `<button class="bk" data-a="${o.back}" aria-label="Go back">${I.arrow}</button>` : '<span class="bk"></span>'}<div class="ti"><small>${o.sub || ''}</small>${who(s)}</div>${help}</div>`;
   const prog = o.phase == null ? '' : `<div class="prog">${PH.map((p, i) => `<span class="${i < o.phase ? 'ok' : i == o.phase ? 'on' : ''}" ${i == o.phase ? `style="--w:${o.w || 50}%"` : ''}>${p}</span>`).join('')}</div>`;
   return { cls: [o.cls, WARM.includes(s.at) && 'warm', LIME.includes(s.at) && 'lime', TRAY.includes(s.at) && 'traybg'].filter(Boolean).join(' '), html: bar + prog + `<div class="main">${o.main}</div>` + (o.foot ? `<div class="foot">${o.foot}</div>` : '') };
 }
@@ -291,18 +303,20 @@ const total = s => s.pallets.reduce((a, p) => a + p.boxes.length, 0);
 const stored = s => s.pallets.filter(p => p.stored).length;
 const scanBtn = (t, txt, c) => `<button class="scan" data-a="trigger">${A.scan(t, c)}<b>${txt}</b><small>Press the button on the side of the phone</small></button>`;
 
+const CLIENTS = [['BST', 'BST-001'], ['BZT', 'BZT-002'], ['ZLD', 'ZLD-003']]; // sample clients: name, client ID
+const cli = n => `<span class="cli"><i>${n.slice(0, 2)}</i><span><b>${n}</b><small>Client ID · ${CLIENTS.find(c => c[0] == n)[1]}</small></span></span>`;
 /* ===== Screens ===== */
 const V = {
-  task: s => shell(s, { phase: 0, w: 5, sub: s.paused ? 'Paused task' : 'Assigned task', nopause: 1, main: `<div class="detail">${big('b')}<div class="two"><span>Task<b>IN-0284</b></span><span>Status<span class="chip">${s.paused ? 'Paused' : 'New'}</span></span></div><span class="way"><u></u><u></u><u></u></span><div class="kv"><span>Station<small>Inbound ·<br>Entrance</small></span><span>Storage<small>Floor 4 ·<br>West hall</small></span></div></div>` + tray(h('Receive shipment') + `<p>${s.paused ? `You stopped at <b>${s.paused}</b>. Everything is saved.` : 'Unload the shipment at the entrance. Then register and store each pallet.'}</p>` + (s.paused ? '' : tip('Get the mobile terminal, preprinted barcode labels and a permanent marker.'))), foot: s.paused ? slide('resume', 'Continue') : slide('go:kit', 'Accept task') }),
+  task: s => shell(s, { phase: 0, w: 5, sub: s.paused ? 'Paused task' : 'Assigned task', nopause: 1, main: `<div class="detail">${big('b')}<div class="two"><span>Task<b>IN-0284</b></span><span>Status<span class="chip">${s.paused ? 'Paused' : 'New'}</span></span></div><span class="way"><u></u><u></u><u></u></span><div class="kv"><span>Station<small>Inbound ·<br>Entrance</small></span><span>Storage<small>Floor 4 ·<br>West hall</small></span></div></div>` + tray(h('Receive shipment') + `<p>${s.paused ? `You stopped at <b>${s.paused}</b>. Everything is saved.` : 'Unload the shipment at the entrance. Then register and store each pallet.'}</p>` + (s.paused ? '' : tip('Get the mobile terminal, preprinted barcode labels and a permanent marker.'))), foot: s.paused ? slide('resume', 'Continue') : slide('go:client', 'Accept task') }),
   empty: s => shell(s, { title: 'Inbound', sub: 'All done for now', nopause: 1, main: h('No tasks right now') + `<p>New tasks show up here by themselves. You can put the phone down.</p>${A.truck}` }),
-  kit: s => shell(s, { phase: 0, w: 15, sub: 'Get ready', back: 'go:task', main: h('Take these 3 things with you') + `<ul class="steps"><li>${S3.phone}<span><b>This phone</b>It scans barcodes</span></li><li>${S3.lab}<span><b>Roll of barcode stickers</b>One for every box</span></li><li>${S3.pen}<span><b>Permanent marker</b>To write on a sticker</span></li></ul>`, foot: nxt('unload at the entrance') + btn('go:unload', 'I have all 3') }),
-  unload: s => shell(s, { phase: 0, w: 35, sub: 'Unload', back: 'go:kit', main: h('Unload everything at the entrance') + `<p>Take all the boxes out. Put them at the <b>inbound station</b>, next to the entrance.</p>` + A.truck, foot: nxt('put the boxes on pallets') + btn('go:how', 'Everything is unloaded') }),
-  how: s => shell(s, { phase: 0, w: 55, sub: 'Pallets', back: 'go:unload', main: h('How did the boxes arrive?') + `<p>Look at the size of the boxes. Tap the picture that matches.</p>` + [['loose', 'Small boxes', 'Many fit on 1 pallet'], ['big', 'Big boxes', '1 box fills a whole pallet']].map(([k, a, b]) => `<button class="pick" data-a="how:${k}">${A.mini[k]}<span class="tx">${a}<small>${b}</small></span></button>`).join('') }),
-  prep: s => { const [a, b, c] = { big: ['Put each big box on its own pallet', 'Take empty pallets from our studio. <b>1 big box fills 1 pallet.</b> Do not put other boxes with it.', A.big] }[s.how] || ['Put the boxes on pallets', 'Take empty pallets from our studio. A pallet usually holds up to <b>15 boxes</b>. Start another pallet when one is full.', A.loose]; return shell(s, { phase: 0, w: 75, sub: 'Pallets', back: 'go:how', main: h(a) + `<p>${b}</p>` + c, foot: nxt('check the client name') + btn('go:client', 'All boxes are on pallets') }); },
-  client: s => shell(s, { phase: 0, w: 92, sub: 'Client', back: 'go:prep', main: h('Does the shipment say “Northline”?') + `<p>Look for the name on the boxes or on the delivery paper.</p><div class="slot"><span>Client name</span><b class="nm">Northline</b>Client ID NL-042</div>` + A.name, foot: btn('clientok', 'Yes, it says Northline') + btn('go:clientno', 'No, a different name', 'lite') }),
-  clientno: s => stop(s, { phase: 0, w: 92, sub: 'Client', back: 'go:client', head: 'Stop here. Do not scan yet', main: fix('Ask your <b>receiving lead</b> to check this task. Show them this screen.') + `<ul class="rows"><li>Task<b>IN-0284</b></li><li>Name on the task<b>Northline</b></li></ul>`, foot: btn('call', 'Call the receiving lead') + btn('go:client', 'Check the name again', 'lite') }),
+  client: s => shell(s, { phase: 0, w: 14, sub: 'Client', back: 'go:task', main: h('Select the client') + `<p>Check the client name on the shipment. Select the same name below.</p><ul class="rows"><li>Receiving station<b>Entrance</b></li><li>Shipment<b>IN-0284</b></li></ul><div class="dd"><span class="lbl" id="ddl">Client for this task</span><button class="fld" data-a="clients" aria-haspopup="listbox" aria-expanded="${!!s.open}" aria-labelledby="ddl ddv"><span id="ddv">${s.client ? cli(s.client) : '<span class="ph0">Choose a client</span>'}</span>${I.go}</button>` + (s.open ? `<ul class="opts" role="listbox" aria-labelledby="ddl">${CLIENTS.map(([n]) => `<li role="option" aria-selected="${n == s.client}"><button data-a="client:${n}">${cli(n)}${n == s.client ? I.ok : ''}</button></li>`).join('')}</ul></div>` : '</div>' + tip('If the name is incorrect or not in the list, stop and ask the receiving lead to check the task.')), foot: (s.open ? '' : s.client ? nxt('unload at the entrance') + btn('go:unload', `Continue with ${s.client}`) : `<button class="btn" disabled>Choose a client to continue</button>`) + btn('go:clientno', 'The name is not in the list', 'lite') }),
+  clientno: s => stop(s, { phase: 0, w: 14, sub: 'Client', back: 'go:client', head: 'Stop here. Do not unload yet', main: fix('Ask your <b>receiving lead</b> to check this task. Show them this screen.') + `<ul class="rows"><li>Receiving station<b>Entrance</b></li><li>Shipment<b>IN-0284</b></li><li>Client<b>Not in the list</b></li></ul>`, foot: btn('call', 'Call the receiving lead') + btn('go:client', 'Check the list again', 'lite') }),
+  unload: s => shell(s, { phase: 0, w: 30, sub: 'Unload', back: 'go:client', main: h('Unload everything at the entrance') + `<p>Take all the boxes and pallets out. Put them at the <b>inbound station</b>, next to the entrance.</p>` + A.truck, foot: nxt('get your 3 tools') + btn('go:kit', 'Everything is unloaded') }),
+  kit: s => shell(s, { phase: 0, w: 46, sub: 'Get ready', back: 'go:unload', main: h('Take these 3 things with you') + `<ul class="steps"><li>${S3.phone}<span><b>This phone</b>It scans barcodes</span></li><li>${S3.lab}<span><b>Roll of barcode stickers</b>One for every box</span></li><li>${S3.pen}<span><b>Permanent marker</b>To write on a sticker</span></li></ul>`, foot: nxt('check how the boxes arrived') + btn('go:how', 'I have all 3') }),
+  how: s => shell(s, { phase: 0, w: 64, sub: 'Pallets', back: 'go:kit', main: h('How did the boxes arrive?') + `<p>Look at the shipment. Tap the picture that matches.</p>` + [['loose', 'Small boxes', 'Many fit on 1 pallet'], ['big', 'Big boxes', '1 box fills a whole pallet'], ['ready', 'Already on pallets', 'The client packed them']].map(([k, a, b]) => `<button class="pick" data-a="how:${k}">${A.mini[k]}<span class="tx">${a}<small>${b}</small></span></button>`).join('') }),
+  prep: s => { const [a, b, c] = { big: ['Put each big box on its own pallet', 'Take empty pallets from our studio. <b>1 big box fills 1 pallet.</b> Do not put other boxes with it.', A.big], ready: ['Leave the boxes on their pallets', 'The client already packed these pallets. <b>Do not unpack them</b> or move the boxes.', A.ready] }[s.how] || ['Put the boxes on pallets', 'Take empty pallets from our studio. A pallet usually holds up to <b>15 boxes</b>. Start another pallet when one is full.', A.loose]; return shell(s, { phase: 0, w: 85, sub: 'Pallets', back: 'go:how', main: h(a) + `<p>${b}</p>` + c, foot: nxt('put stickers on the boxes') + btn('startstick', s.how == 'ready' ? 'OK, pallets are ready' : 'All boxes are on pallets') }); },
+  stick: s => shell(s, { phase: 1, w: 12, sub: `Pallet ${s.cur + 1} · Stick`, back: s.cur ? 'backpallet' : 'go:prep', main: h('Put 1 sticker on every box') + `<p>Only do <b>pallet ${s.cur + 1}</b> now. Put stickers on the outside, where you can see them.</p>` + A.sticker + tip('Never use the same sticker number twice.'), foot: nxt('scan the stickers') + btn('go:scan', 'Every box has a sticker') }),
 
-  stick: s => shell(s, { phase: 1, w: 15, sub: `Pallet ${s.cur + 1} · Stick`, back: s.cur ? 'backpallet' : 'go:client', main: h('Put 1 sticker on every box') + `<p>Only do <b>pallet ${s.cur + 1}</b> now. Put stickers on the outside, where you can see them.</p>` + A.sticker + tip('Never use the same sticker number twice.'), foot: nxt('scan the stickers') + btn('go:scan', 'Every box has a sticker') }),
   scan: s => { const p = s.pallets[s.cur], n = p.boxes.length; return shell(s, { phase: 1, w: 40, sub: `Pallet ${s.cur + 1} · Scan`, back: 'go:stick', main: h(n ? 'Scan the next box' : 'Scan the first box') + `<div class="cnt"><b class="pop">${n}</b><div>${n == 1 ? 'box' : 'boxes'} scanned<br>on pallet ${s.cur + 1}</div>${n ? '<button class="lnk" data-a="sheet:boxes">See or remove</button>' : ''}</div>` + (n ? `<div class="got" role="status">${I.ok}<span>${s.last || LAST(p)} is saved</span></div>` : '') + scanBtn('box', 'Point at a box sticker'), foot: n ? btn('go:count', 'All boxes are scanned') : nxt('scan every box on this pallet') }); },
   dup: s => stop(s, { phase: 1, w: 40, sub: `Pallet ${s.cur + 1} · Scan`, back: 'go:scan', head: 'You already scanned this one', main: `<ul class="rows"><li>Sticker<b>${s.msg}</b></li><li>Already on<b>Pallet ${s.pallets.findIndex(p => p.boxes.includes(s.msg)) + 1}</b></li></ul>` + fix('Scan a box you have not scanned yet.<br><br>Do 2 boxes have the same number? Put a <b>new sticker</b> on the second one and scan that.') + `<p>Nothing was added. Your count is still <b>${s.pallets[s.cur].boxes.length}</b>.</p>`, foot: btn('go:scan', 'Keep scanning') }),
   bad: s => stop(s, { phase: 1, w: 40, sub: `Pallet ${s.cur + 1} · Scan`, back: 'go:scan', head: 'That is not our sticker', main: fix('Boxes often have other barcodes on them. Scan <b>our sticker</b>. The number starts with <b>BX</b>.') + A.sticker, foot: btn('go:scan', 'Keep scanning') }),
@@ -327,15 +341,16 @@ const V = {
   sslot: s => { const p = s.pallets[s.cur]; return shell(s, { phase: 3, w: 78, sub: `Pallet ${s.cur + 1} · Scan slot`, back: 'go:sbox', main: `<div class="got" role="status">${I.ok}<span>Right pallet</span></div>` + h(`Now scan the label on slot ${p.slot}`) + `<p>The label is on the slot itself, not on a box.</p>` + scanBtn('slot', 'Point at the slot label', p.slot), foot: nxt('this pallet is done') }); },
   wrongslot: s => { const p = s.pallets[s.cur]; return stop(s, { phase: 3, w: 78, sub: `Pallet ${s.cur + 1} · Scan slot`, back: 'go:sslot', head: `Wrong slot. Go to ${p.slot}`, main: `<div class="vs"><div class="no">You scanned<b>${s.msg}</b></div><div class="yes">Correct slot<b>${p.slot}</b></div></div>` + fix(`Is the pallet in ${s.msg}? Move it to <b>${p.slot}</b>. Then scan the label there.<br><br>Is it already in ${p.slot}? You scanned the label next to it. Scan again.`), foot: btn('go:sslot', `Scan ${p.slot}`) + btn('call', `${p.slot} is not free? Call the lead`, 'lite') }); },
   stored: s => { const p = s.pallets[s.cur], l = s.pallets.length - stored(s); return shell(s, { phase: 3, w: 90, cls: 'win', sub: `${stored(s)} of ${s.pallets.length} stored`, main: `<div class="panel"><div class="tick pop">${I.ok}</div>` + h(`Pallet ${s.cur + 1} is in ${p.slot}`) + `<p>${l ? `Well done. <b>${pl(l, 'pallet')}</b> left at the entrance.` : 'Well done. That was the last pallet.'}</p></div>`, foot: btn(l ? 'go:list' : 'go:final', l ? 'Get the next pallet' : 'Check and finish') }); },
-  final: s => shell(s, { phase: 3, w: 100, sub: 'Finish', main: h('All stored. Finish the task') + `<p><b>${pl(total(s))}</b> on <b>${pl(s.pallets.length, 'pallet')}</b> stored, CMR photo sent. Put the stickers and marker back.</p>` + tray(palRows(s)), foot: btn('finish', 'Finish task', 'go') }),
-  done: s => shell(s, { cls: 'win', nopause: 1, sub: 'Finished', main: `<div class="panel"><div class="tick pop">${I.ok}</div>` + h('Task finished') + `<p>Northline’s shipment is safely stored. Thank you.</p><ul class="rows"><li>Pallets<b>${s.pallets.length}</b></li><li>Boxes<b>${total(s)}</b></li></ul></div>`, foot: btn('go:empty', 'Done') }),
+  final: s => shell(s, { phase: 3, w: 100, sub: 'Finish', main: h('All stored. Finish the task') + `<p><b>${pl(total(s))}</b> on <b>${pl(s.pallets.length, 'pallet')}</b> stored, CMR photo sent. Put the stickers and marker back.</p>` + tray(palRows(s)), foot: slide('finish', 'Finish task') }),
+  done: s => shell(s, { cls: 'win', nopause: 1, sub: 'Finished', main: `<div class="panel"><div class="tick pop">${I.ok}</div>` + h('Task finished') + `<p>The shipment from ${s.client || 'the client'} is safely stored. Thank you.</p><ul class="rows"><li>Pallets<b>${s.pallets.length}</b></li><li>Boxes<b>${total(s)}</b></li></ul></div>`, foot: btn('go:empty', 'Done') }),
 };
 
 /* ===== Help for every step ===== */
 const B = 'Tap Help on any screen';
 const HELP = {
-  task: [['Read what the task is and where to go.', 'Slide the lime button to the right to start.'], [['I am not sure this task is mine', 'Ask your receiving lead before you start.']]],
+  task: [['Read what the task is and where to go.', 'Slide the lime button to the right.'], [['I am not sure this task is mine', 'Ask your receiving lead before you start.']]],
   receive: [['Follow the picture on the screen.', 'When it is done, tap the green button.'], [['A box is damaged', 'Do not open it. Put it aside and call the lead.'], ['Is my box small or big?', 'Big means it covers the whole pallet. Nothing else fits.'], ['There are no empty pallets', 'Call the lead.']]],
+  client: [['Find the client name on the shipment.', 'Tap “Choose a client”.', 'Tap the same name in the list.'], [['The name is not in the list', 'Stop and call the lead. Do not unload yet.'], ['I chose the wrong name', 'Tap the name to open the list again.']]],
   stick: [['Take 1 sticker from the roll.', 'Stick it flat on the outside of the box.', 'Do the same for every box on this pallet.'], [['One big box fills the pallet', 'It still gets 1 sticker. Then scan it once.'], ['The sticker is torn', 'Throw it away and use a new one.']]],
   scan: [['Point the phone at a sticker.', 'Press the button on the side.', 'Listen for the beep. The number goes up by 1.'], [['Nothing happens', 'Move the phone a little closer or further away. Then press again.'], ['I scanned a wrong box', 'Tap “See or remove”, then Remove.'], ['The sticker is damaged', 'Put a new sticker on the box and scan that.']]],
   count: [['Walk around the whole pallet.', 'Count every box, also at the back.', 'Tap the number you counted.'], [['I am not sure', 'Count again. It is better to be slow than wrong.']]],
@@ -344,7 +359,7 @@ const HELP = {
   cmr: [['Put the paper flat on a table.', 'Fit the whole paper in the photo.', 'Check that you can read it.'], [['I cannot find the paper', 'Ask the driver. If the driver left, call the lead.'], ['There are 2 pages', 'Call the lead and ask which page is needed.']]],
   store: [['Take one pallet to its slot.', 'Scan 1 box on the pallet.', 'Scan the label on the slot.'], [['Another pallet is in the slot', 'Do not move it. Call the lead.'], ['I forgot the slot code', 'It is on the screen and on one sticker.']]],
 };
-const topic = a => ({ task: 'task', empty: 'task', done: 'task', stick: 'stick', scan: 'scan', dup: 'scan', bad: 'scan', count: 'count', short: 'count', over: 'count', mark: 'mark', another: 'check', check: 'check', cmr: 'cmr', camera: 'cmr', photo: 'cmr', blur: 'cmr', sending: 'cmr', nosend: 'cmr', list: 'store', move: 'store', sbox: 'store', wrongbox: 'store', sslot: 'store', wrongslot: 'store', stored: 'store', final: 'store' }[a] || 'receive');
+const topic = a => ({ client: 'client', clientno: 'client', task: 'task', empty: 'task', done: 'task', stick: 'stick', scan: 'scan', dup: 'scan', bad: 'scan', count: 'count', short: 'count', over: 'count', mark: 'mark', another: 'check', check: 'check', cmr: 'cmr', camera: 'cmr', photo: 'cmr', blur: 'cmr', sending: 'cmr', nosend: 'cmr', list: 'store', move: 'store', sbox: 'store', wrongbox: 'store', sslot: 'store', wrongslot: 'store', stored: 'store', final: 'store' }[a] || 'receive');
 const SHEET = {
   help: s => { const [d, q] = HELP[topic(s.at)]; return `<h2>Help with this step</h2><ol>${d.map(t => `<li>${t}</li>`).join('')}</ol><h3>Is something wrong?</h3><dl>${q.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${btn('sheet:', 'OK, back to work')}<div class="pair">${btn('call', 'Call the lead', 'lite')}${['task', 'empty', 'done'].includes(s.at) ? '' : btn('sheet:menu', 'Pause task', 'lite')}</div>`; },
   menu: s => `<h2>Need a break?</h2><p>Everything you did is saved. You can continue later from the same step.</p>${btn('sheet:', 'Keep working')}${btn('pause', 'Pause this task', 'lite')}`,
@@ -360,12 +375,12 @@ const bx = (a, n) => Array.from({ length: n }, (_, i) => 'BX-' + (a + i));
 const P0 = () => [{ boxes: [], slot: '', stored: false }];
 const P1 = n => [{ boxes: bx(1041, n), slot: '', stored: false }];
 const P2 = (a, b) => [{ boxes: bx(1041, 3), slot: 'W-07', stored: a }, { boxes: bx(1044, 1), slot: 'W-08', stored: b }];
-const ALT = ['prep-big', 'boxes', 'count-many']; // shown instead of the screen before it
+const ALT = ['prep-big', 'prep-ready', 'boxes', 'count-many']; // shown instead of the screen before it
 const M = (id, name, note, st = {}, x) => ({ id, name, note, x, alt: ALT.includes(id), at: st.at || id, st });
 const GROUPS = [
-  { name: 'Receive', about: 'Accept the task, unload, get the pallets ready and check the client.', s: [
-    M('task', 'Assigned task', 'The first screen of the app, as in the PDF. Slide to accept.'), M('kit', 'Get ready', 'Shows the tools, so nobody has to walk back.'), M('unload', 'Unload', 'One physical action per screen.'), M('how', 'How did it arrive?', 'A picture question. The next step fits the answer.'), M('prep-loose', 'Small boxes', 'Many boxes share one pallet.', { at: 'prep', how: 'loose' }), M('prep-big', 'Big boxes', 'One box fills one pallet.', { at: 'prep', how: 'big' }), M('client', 'Check the client', 'A yes or no question, with a clear way out.'),
-    M('clientno', 'Different client', 'Stops the job before anything is scanned.', {}, 1)] },
+  { name: 'Receive', about: 'Accept the task, select the client, unload, get the tools and put the boxes on pallets.', s: [
+    M('task', 'Assigned task', 'The first screen of the app, as in the PDF. Slide to accept.'), M('client', 'Select the client', 'The task does not know the client, so the worker chooses it.', { client: '' }), M('client-open', 'Client list', 'The dropdown is open.', { at: 'client', client: '', open: 1 }), M('client-picked', 'Client chosen', 'The button repeats the name, as a last check.', { at: 'client' }), M('unload', 'Unload', 'One physical action per screen.'), M('kit', 'Get ready', 'The 3 tools for the next steps.'), M('how', 'How did it arrive?', 'A picture question. The next step fits the answer.'), M('prep-loose', 'Small boxes', 'Many boxes share one pallet.', { at: 'prep', how: 'loose' }), M('prep-big', 'Big boxes', 'One box fills one pallet.', { at: 'prep', how: 'big' }), M('prep-ready', 'Already on pallets', 'The client sent them on its own pallets.', { at: 'prep', how: 'ready' }),
+    M('clientno', 'Client not in the list', 'Stops the job before anything is unloaded.', { client: '' }, 1)] },
   { name: 'Register', about: 'Stick, scan, count and mark. Repeats for each pallet.', s: [
     M('stick', 'Stick', 'One pallet at a time.', { pallets: P0() }), M('scan-first', 'First scan', 'The black card means the phone is waiting for a scan.', { at: 'scan', pallets: P0() }), M('scan', 'Keep scanning', 'Each scan is confirmed with colour, sound and vibration.', { pallets: P1(2) }), M('boxes', 'Remove a scan', 'A wrong scan can be fixed on the spot.', { at: 'scan', pallets: P1(3), sheet: 'boxes' }), M('count', 'Count', 'The worker enters the count and the app compares it.', { pallets: P1(3) }), M('count-many', 'More than 15', 'Bigger pallets still work.', { at: 'count', pallets: P1(16), many: 16 }), M('mark', 'Mark the slot', 'The code is large enough to copy from a distance.', { pallets: [P2()[0]] }), M('another', 'Another pallet?', 'Loops back to Stick, or moves on.', { pallets: [P2()[0]] }), M('check', 'Check the shipment', 'Last chance to add a pallet.', { pallets: P2() }),
     M('dup', 'Same sticker twice', 'Says that nothing was added.', { pallets: P1(2), msg: 'BX-1042' }, 1), M('bad', 'Other barcode', 'Shows what the right sticker looks like.', { pallets: P1(2) }, 1), M('short', 'Box missed', 'Says how many boxes are missing.', { pallets: P1(2), counted: 3 }, 1), M('over', 'Too many scans', 'Offers a recount or a removal.', { pallets: P1(4), counted: 3 }, 1)] },
@@ -373,12 +388,12 @@ const GROUPS = [
     M('cmr', 'Get the paper', 'Explains what a CMR is.', { pallets: P2() }), M('camera', 'Take the photo', 'One instruction and one button.', { pallets: P2() }), M('photo', 'Check the photo', 'One question to answer: can you read it?', { pallets: P2() }), M('sending', 'Sending', 'Shows that the phone is busy.', { pallets: P2() }),
     M('blur', 'Photo not clear', 'Three tips before the next try.', { pallets: P2() }, 1), M('nosend', 'No connection', 'Reassures that the photo is not lost.', { pallets: P2() }, 1)] },
   { name: 'Store', about: 'Move, scan the box, scan the slot. Repeats for each pallet.', s: [
-    M('list', 'Choose a pallet', 'Any order. Shows where each one goes.', { pallets: P2(), fromCmr: 1 }), M('move', 'Move it', 'The route, step by step.', { pallets: P2() }), M('sbox', 'Scan a box', 'First of two scans.', { pallets: P2() }), M('sslot', 'Scan the slot', 'Second scan, with a picture of the slot label.', { pallets: P2() }), M('stored', 'Pallet stored', 'The dark green card means it worked.', { pallets: P2(true) }), M('list-next', 'Next pallet', 'Finished pallets stay visible.', { at: 'list', pallets: P2(true) }), M('final', 'Finish', 'A short summary before the task closes.', { pallets: P2(true, true), cur: 1 }), M('done', 'Task finished', 'A clear ending.', { pallets: P2(true, true) }), M('empty', 'No tasks left', 'New tasks appear here.'),
+    M('list', 'Choose a pallet', 'Any order. Shows where each one goes.', { pallets: P2(), fromCmr: 1 }), M('move', 'Move it', 'The route, step by step.', { pallets: P2() }), M('sbox', 'Scan a box', 'First of two scans.', { pallets: P2() }), M('sslot', 'Scan the slot', 'Second scan, with a picture of the slot label.', { pallets: P2() }), M('stored', 'Pallet stored', 'The dark green card means it worked.', { pallets: P2(true) }), M('list-next', 'Next pallet', 'Finished pallets stay visible.', { at: 'list', pallets: P2(true) }), M('final', 'Finish', 'A short summary. Slide to finish the task.', { pallets: P2(true, true), cur: 1 }), M('done', 'Task finished', 'A clear ending.', { pallets: P2(true, true) }), M('empty', 'No tasks left', 'New tasks appear here.'),
     M('wrongbox', 'Wrong pallet', 'Offers to switch, so nobody walks back for nothing.', { pallets: P2(), msg: 'BX-1044' }, 1), M('wrongslot', 'Wrong slot', 'Compares the two codes side by side.', { pallets: P2(), msg: 'W-08' }, 1)] },
   { name: 'Always available', about: 'Help is at the top of every screen. Pause is inside Help.', s: [
     M('help', 'Help', 'The answers change with the step.', { at: 'scan', pallets: P1(2), sheet: 'help' }), M('menu', 'Pause', 'Work is saved and continues from the same step.', { at: 'scan', pallets: P1(2), sheet: 'menu' })] },
 ];
-const sample = m => { const s = { ...fresh(), ...structuredClone(m.st), at: m.at }; s.nextId = 1041 + total(s); return s; };
+const sample = m => { const s = { ...fresh(), client: 'BST', ...structuredClone(m.st), at: m.at }; s.nextId = 1041 + total(s); return s; };
 
 const $ = i => document.getElementById(i), ALL = GROUPS.flatMap(g => g.s);
 const REAL = [3, 1]; // boxes that are really on sample pallets 1 and 2
@@ -391,7 +406,7 @@ function beep(ok) {
   try { navigator.vibrate?.(ok ? 60 : [120, 60, 120]); if (!sound) return; ac ||= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = ok ? 1050 : 220; g.gain.setValueAtTime(.09, t); g.gain.linearRampToValueAtTime(0, t + (ok ? .13 : .4)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .42); } catch { }
 }
 function go(at) {
-  clearTimeout(timer); s.at = at; s.sheet = ''; s.toast = '';
+  clearTimeout(timer); s.at = at; s.open = 0; s.sheet = ''; s.toast = '';
   if (at != 'list') s.fromCmr = 0; if (at != 'count') s.many = 0;
   if (at == 'sending') timer = setTimeout(() => { if (fail) { fail = false; beep(false); go('nosend'); } else { beep(true); s.fromCmr = 1; go('list'); } }, 1900);
   paint(true);
@@ -416,7 +431,7 @@ function toast(t) { s.toast = t; paint(); clearTimeout(tt); tt = setTimeout(() =
 const DO = {
   go, trigger: () => scan(), none() { }, sheet(x) { s.sheet = x; paint(true); },
   how(k) { s.how = k; go('prep'); },
-  clientok() { if (s.pallets.length) { s.cur = 0; go('stick'); } else newPallet(); },
+  startstick() { if (s.pallets.length) { s.cur = 0; go('stick'); } else newPallet(); }, clients() { s.open = s.open ? 0 : 1; paint(); }, client(n) { s.client = n; s.open = 0; beep(true); paint(); },
   newpallet: newPallet,
   backpallet() { if (!pal().boxes.length) { s.pallets.pop(); s.cur--; go('another'); } else go('scan'); },
   many(d) { s.many = d == 'x' ? 0 : s.many ? Math.max(16, s.many + +d) : 16; paint(); },
@@ -434,7 +449,8 @@ const DO = {
 function panel() {
   const a = s.at, sc = ['scan', 'dup', 'bad', 'short'].includes(a), T = 'Tap the black card, or press Enter on a keyboard.';
   let say = 'Tap the buttons on the phone, as an employee would.', b = [];
-  if (a == 'task') say = 'Drag the lime button all the way to the right.';
+  if (['task', 'final'].includes(a)) say = 'Drag the lime button all the way to the right.';
+  if (a == 'client') say = 'Tap “Choose a client” and choose one of the 3 sample clients.';
   if (a == 'empty') say = 'The task is finished. Press “Start over” to run it again.';
   if (sc) { say = `This sample pallet has ${pl(real())}. You have scanned ${pal().boxes.length}. ` + T; b = [pal().boxes.length && ['dup', 'Scan the same box twice'], ['bad', 'Scan a different barcode'], ['extra', 'Scan an extra box']]; }
   if (['count', 'over'].includes(a)) say = `This sample pallet has ${pl(real())}. Tap another number to see what happens when the count is wrong.`;
@@ -452,7 +468,7 @@ function move(p) { // new screens slide in, sheets rise from the bottom
   if (!calm && shown && key != shown) for (const el of [m, p.querySelector('.foot')]) el?.animate([{ transform: `translateX(${back ? -28 : 28}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: EASE });
   if (!calm && sh && s.sheet != openSheet) { sh.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 340, easing: EASE }); sh.parentElement.animate([{ backgroundColor: 'transparent' }, {}], { duration: 240 }); }
   shown = key; openSheet = s.sheet; back = false;
-  try { localStorage.setItem('inbound-proto-v4', JSON.stringify(s)); } catch { }
+  try { localStorage.setItem('inbound-proto-v6', JSON.stringify(s)); } catch { }
 }
 const iosApp = navigator.standalone === true; document.body.classList.toggle('iosapp', iosApp);
 let strip = null, stripCol = '';
@@ -519,7 +535,7 @@ function fit() {
 }
 const hot = window.claude?.hot; hot?.snapshot?.(() => s);
 const start = d => {
-  try { d ||= JSON.parse(localStorage.getItem('inbound-proto-v4')); } catch { }
+  try { d ||= JSON.parse(localStorage.getItem('inbound-proto-v6')); } catch { }
   if (d && V[d.at]) s = { ...fresh(), ...d, toast: '', sheet: '' }; fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300)); addEventListener('pageshow', fit); window.visualViewport?.addEventListener('resize', () => { if (visualViewport.scale == 1) fit(); }); setTimeout(fit, 400);
   if (s.at == 'sending') s.at = 'photo'; if (iosApp && s.at == 'camera') s.at = 'cmr'; if (location.hash) jump(location.hash.slice(1)); paint(); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
